@@ -28,6 +28,12 @@ BankEase aims to simplify and improve the banking onboarding experience through:
 - **Improved Customer Experience:** Makes banking onboarding simpler, faster, and more transparent.
 
   
+
+# BankEase
+
+## Project Structure
+
+```text
 BankEase/
 │
 ├── frontend/
@@ -98,4 +104,6 @@ BankEase/
 ├── .gitignore
 ├── README.md
 └── LICENSE
+```
+
 
