@@ -26,3 +26,76 @@ BankEase aims to simplify and improve the banking onboarding experience through:
 - **Save & Resume:** Temporarily saves incomplete application data so customers can resume from where they left off.
 - **Admin Analytics Dashboard:** Helps banks analyze customer activity and identify stages with the highest drop-off rates.
 - **Improved Customer Experience:** Makes banking onboarding simpler, faster, and more transparent.
+
+  
+BankEase/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   ├── onboarding/
+│   │   │   ├── assistant/
+│   │   │   └── dashboard/
+│   │   ├── pages/
+│   │   │   ├── Home.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── UserDashboard.jsx
+│   │   │   ├── KYCVerification.jsx
+│   │   │   ├── LoanApplication.jsx
+│   │   │   ├── ApplicationTracking.jsx
+│   │   │   └── AdminDashboard.jsx
+│   │   ├── services/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── routes/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env.example
+│   └── package.json
+│
+├── backend/
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── security.py
+│   │   │   └── database.py
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── routers/
+│   │   │   ├── auth.py
+│   │   │   ├── onboarding.py
+│   │   │   ├── kyc.py
+│   │   │   ├── documents.py
+│   │   │   ├── assistant.py
+│   │   │   ├── loans.py
+│   │   │   └── admin.py
+│   │   ├── services/
+│   │   ├── ai/
+│   │   │   ├── gemini_client.py
+│   │   │   ├── document_assistant.py
+│   │   │   └── prompts.py
+│   │   ├── utils/
+│   │   ├── dependencies.py
+│   │   └── main.py
+│   ├── uploads/
+│   ├── tests/
+│   ├── .env.example
+│   └── requirements.txt
+│
+├── database/
+│   ├── schema.sql
+│   └── seed_data.sql
+│
+├── docs/
+│   ├── architecture.png
+│   ├── database_design.png
+│   └── API_DOCUMENTATION.md
+│
+├── .gitignore
+├── README.md
+└── LICENSE
+
