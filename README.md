@@ -106,4 +106,53 @@ BankEase/
 └── LICENSE
 ```
 
+## 🛠️ Tech Stack
+
+### Frontend
+- **React.js (Vite)** – Building a fast, responsive user interface.
+- **Tailwind CSS** – Modern and responsive UI styling.
+- **React Router DOM** – Client-side routing and navigation.
+- **Axios** – Communication with backend REST APIs.
+- **Lucide React** – UI icons.
+- **Recharts** – Data visualization and admin analytics.
+- **React Hook Form** – Form state management.
+- **Zod** – Form validation.
+
+### Backend
+- **Python** – Backend programming language.
+- **FastAPI** – Building RESTful APIs and backend services.
+- **Uvicorn** – ASGI server for running FastAPI.
+- **Pydantic** – Request and response data validation.
+- **SQLAlchemy** – Database ORM and query management.
+- **Alembic** – Database schema migrations.
+
+### Database & Storage
+- **PostgreSQL** – Relational database for users, applications, documents metadata, KYC status, loans and analytics.
+- **Private File Storage** – Secure storage for uploaded customer documents.
+
+### Artificial Intelligence
+- **OpenAI API** – Powering the AI onboarding assistant.
+- **GPT Model** – Context-aware customer guidance and document explanations.
+- **Prompt Engineering** – Designing reliable AI instructions and responses.
+- **Context Engineering** – Providing application-stage information and missing-document context to the AI.
+- **Rule-Based Validation** – Handling document requirements, onboarding progress and verification rules.
+
+### Authentication & Security
+- **JWT (JSON Web Tokens)** – User authentication.
+- **Argon2** – Secure password hashing.
+- **Role-Based Access Control (RBAC)** – Customer and admin authorization.
+- **Environment Variables** – Secure API key and configuration management.
+- **File Validation** – Document type and size validation.
+
+### Development & Testing Tools
+- **Visual Studio Code** – Development environment.
+- **Git & GitHub** – Version control and collaboration.
+- **Postman** – API testing.
+- **Swagger UI** – API documentation and testing.
+
+### Deployment (Planned / Optional)
+- **Vercel** – Frontend hosting.
+- **Render** – Backend hosting.
+- **Supabase / Neon** – Managed PostgreSQL hosting.
+- **Docker** – Application containerization.
 
