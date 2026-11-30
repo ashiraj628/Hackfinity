@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment
+.env
+*.db
+*.sqlite3
+
+# Private uploaded files
+backend/storage/*
+!backend/storage/.gitkeep
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env

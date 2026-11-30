@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bankease-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bankease}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bankease}
+      POSTGRES_DB: ${POSTGRES_DB:-bankease}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bankease -d bankease"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: bankease-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-bankease}:${POSTGRES_PASSWORD:-bankease}@postgres:5432/${POSTGRES_DB:-bankease}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-replace-with-strong-secret-in-production}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      AI_PROVIDER: ${AI_PROVIDER:-fallback}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SEED_DEMO_ADMIN: ${SEED_DEMO_ADMIN:-true}
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-admin@bankease.com}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-ChangeMeAdmin123!}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend/storage:/app/storage
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  postgres_data:

@@ -163,3 +163,97 @@ Ashish Kumar Yadav(123102039){
 - **Supabase / Neon** – Managed PostgreSQL hosting.
 - **Docker** – Application containerization.
 
+# BankEase — AI-Assisted Customer Onboarding Prototype
+
+BankEase is a modular monolith customer-onboarding prototype built with **React + Vite + Tailwind CSS**, **FastAPI + SQLAlchemy**, **PostgreSQL** (with SQLite support for zero-setup local demos), and **Context-Aware AI Guidance** (OpenAI / Gemini with deterministic FAQ fallback).
+
+> **Core Principle:** Deterministic backend rules own workflow state, document requirements, progress, and permissions. AI explains and guides; it never approves KYC, approves loans, verifies documents, or overrides backend validation.
+
+---
+
+## Architecture Overview
+
+- **Frontend (`frontend/`)**: React 18, Vite, Tailwind CSS, React Router, Axios, Recharts.
+  - Customer Portal: Dashboard, Multi-Step Onboarding Wizard (Save & Resume), Document Center (with authorized preview), and AI Assistant.
+  - Staff Admin Portal: Filterable Application Queue, Document & Simulated KYC Review Console, Audit Log, and Funnel Drop-off Analytics.
+- **Backend (`backend/`)**: FastAPI modular monolith (`routers -> auth/RBAC -> Pydantic schemas -> services -> repositories -> SQLAlchemy models`).
+  - Private document storage outside the public web root (`backend/storage/`) with magic-byte signature validation (`PDF`, `PNG`, `JPG/JPEG`) and ownership/admin-checked downloads.
+  - Safe AI Context Builder (passes only service type, stage, backend-calculated missing items, and controlled FAQ snippets — never PII, raw identity documents, or passwords), prompt injection & out-of-scope guardrails, and output claim validation.
+
+---
+
+## Simulated Components & Limitations
+
+- **Simulated KYC & Loan Decisions:** Staff reviews in `/admin/applications/:id` mark applications and documents with `*_simulated` states (`pending_simulated_review`, `verified_simulated`, `approved_simulated`, `rejected_simulated`). No real identity verification, credit bureau check, or core banking ledger integration is performed.
+- **Synthetic Test Data Only:** Only use synthetic test identities and sample PDF/PNG/JPG documents. BankEase explicitly rejects sensitive banking fields (`pin`, `card_pin`, `otp`, `cvv`, `banking_password`).
+- **Simulated Password Reset:** `/forgot-password` demonstrates the UI flow without sending real emails.
+- **Rate Limiting:** Implemented with an in-memory sliding-window limiter suitable for single-instance hackathon demos (replace with Redis for multi-worker deployments).
+
+---
+
+## Quick Start (Local Development)
+
+### 1. Backend Setup
+
+```bash
+cd backend
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+For zero-setup local demo without PostgreSQL, set `DATABASE_URL=sqlite:///./bankease_demo.db` in `backend/.env` (or leave PostgreSQL URL if running Postgres / Docker). To seed a demo staff admin account, set `SEED_DEMO_ADMIN=true` in `backend/.env`.
+
+Apply migrations and start the API:
+
+```bash
+alembic upgrade head
+uvicorn app.main:app --reload --port 8000
+```
+
+API docs are available at `http://localhost:8000/docs`.
+
+### 2. Frontend Setup
+
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+---
+
+## Running with PostgreSQL via Docker Compose
+
+```bash
+docker compose up --build
+```
+
+This starts PostgreSQL 16 (`postgres:5432`), runs `alembic upgrade head`, and starts FastAPI on `http://localhost:8000`.
+
+---
+
+## Running Automated Tests
+
+```bash
+cd backend
+.\.venv\Scripts\pytest.exe -v
+```
+
+Test coverage (`backend/tests/test_bankease.py`) validates:
+1. **Auth:** registration, duplicate email rejection, invalid login, protected routes.
+2. **Ownership:** Customer A cannot read, edit, upload to, download from, or submit Customer B's application.
+3. **Workflow:** incomplete applications cannot be submitted; sensitive fields (PIN/OTP) are rejected.
+4. **Save & Resume:** saved step data persists across logout/login.
+5. **Uploads:** oversized, unsupported extension, and malformed magic-byte files are rejected.
+6. **Admin RBAC & Audit:** customers cannot access `/api/admin/*`; staff document and KYC reviews notify customers and create audit log entries.
+7. **AI Guardrails:** ambiguous questions, prompt injection, out-of-scope queries, unsafe output claims, and model outage deterministic fallback.
+8. **Analytics:** funnel stage counts and event tracking without sensitive payloads.
