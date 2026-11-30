@@ -1,7 +1,9 @@
-Tushar Singh(123102037) -Frontend
-Aditya Kumar(123105048)- Backend
-Ashish Kumar Yadav(123102039)- Authentication & Security and Artificial Intelligence
- What our project is?
+Tushar Singh(123102037) -Frontend  
+Aditya Kumar(123105048)- Backend  
+Ashish Kumar Yadav(123102039)- Authentication & Security and Artificial Intelligence  
+
+
+What our project is?
  
 BankEase is an AI-powered smart banking onboarding platform designed to simplify and improve the customer onboarding experience.
 Traditional banking onboarding is often slow, confusing, and full of repetitive paperwork—causing many customers to give up before finishing.
