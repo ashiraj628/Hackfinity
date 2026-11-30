@@ -1,4 +1,7 @@
-﻿What our project is?
+Tushar Singh(123102037) -Frontend
+Aditya Kumar(123105048)- Backend
+Ashish Kumar Yadav(123102039)- Authentication & Security and Artificial Intelligence
+ What our project is?
  
 BankEase is an AI-powered smart banking onboarding platform designed to simplify and improve the customer onboarding experience.
 Traditional banking onboarding is often slow, confusing, and full of repetitive paperwork—causing many customers to give up before finishing.
@@ -108,7 +111,7 @@ BankEase/
 
 ## 🛠️ Tech Stack
 
-### Frontend
+### Tushar Singh(123102037) -Frontend
 - **React.js (Vite)** – Building a fast, responsive user interface.
 - **Tailwind CSS** – Modern and responsive UI styling.
 - **React Router DOM** – Client-side routing and navigation.
@@ -118,7 +121,7 @@ BankEase/
 - **React Hook Form** – Form state management.
 - **Zod** – Form validation.
 
-### Backend
+### Aditya Kumar(123105048)- Backend
 - **Python** – Backend programming language.
 - **FastAPI** – Building RESTful APIs and backend services.
 - **Uvicorn** – ASGI server for running FastAPI.
@@ -130,19 +133,21 @@ BankEase/
 - **PostgreSQL** – Relational database for users, applications, documents metadata, KYC status, loans and analytics.
 - **Private File Storage** – Secure storage for uploaded customer documents.
 
-### Artificial Intelligence
-- **OpenAI API** – Powering the AI onboarding assistant.
-- **GPT Model** – Context-aware customer guidance and document explanations.
-- **Prompt Engineering** – Designing reliable AI instructions and responses.
-- **Context Engineering** – Providing application-stage information and missing-document context to the AI.
-- **Rule-Based Validation** – Handling document requirements, onboarding progress and verification rules.
-
-### Authentication & Security
-- **JWT (JSON Web Tokens)** – User authentication.
-- **Argon2** – Secure password hashing.
-- **Role-Based Access Control (RBAC)** – Customer and admin authorization.
-- **Environment Variables** – Secure API key and configuration management.
-- **File Validation** – Document type and size validation.
+Ashish Kumar Yadav(123102039){
+ ### Artificial Intelligence
+ - **OpenAI API** – Powering the AI onboarding assistant.
+ - **GPT Model** – Context-aware customer guidance and document explanations.
+ - **Prompt Engineering** – Designing reliable AI instructions and responses.
+ - **Context Engineering** – Providing application-stage information and missing-document context to the AI.
+ - **Rule-Based Validation** – Handling document requirements, onboarding progress and verification rules.
+ 
+ ### Authentication & Security
+ - **JWT (JSON Web Tokens)** – User authentication.
+ - **Argon2** – Secure password hashing.
+ - **Role-Based Access Control (RBAC)** – Customer and admin authorization.
+ - **Environment Variables** – Secure API key and configuration management.
+ - **File Validation** – Document type and size validation.
+}
 
 ### Development & Testing Tools
 - **Visual Studio Code** – Development environment.
